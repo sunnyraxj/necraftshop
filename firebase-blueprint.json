@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile containing authentication and role details",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "customer"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category definition with Cloudflare R2 uploaded image",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "assameseName": { "type": "string" },
+        "image": { "type": "string" },
+        "count": { "type": "number" }
+      },
+      "required": ["id", "name"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Handicraft product stored in Firebase Firestore with images hosted on Cloudflare R2",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "discountPercentage": { "type": "number" },
+        "image": { "type": "string" },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "origin": { "type": "string" },
+        "giTag": { "type": "boolean" },
+        "inStock": { "type": "boolean" },
+        "material": { "type": "string" },
+        "artisanCluster": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "number" },
+        "description": { "type": "string" },
+        "size": { "type": "string" },
+        "sizes": { "type": "array", "items": { "type": "string" } },
+        "sizeDetails": { "type": "array" },
+        "specifications": { "type": "array" }
+      },
+      "required": ["id", "title", "category", "categoryId", "price", "image", "inStock"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Store branding and logo configuration stored in Firebase",
+      "type": "object",
+      "properties": {
+        "headerLogo": { "type": "string" },
+        "headerLogoText": { "type": "string" },
+        "headerLogoSubtext": { "type": "string" },
+        "headerLogoWidth": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "HeroSlide": {
+      "title": "HeroSlide",
+      "description": "Storefront carousel hero banner with title, subtitles, and image hosted on Cloudflare R2 (Max 3 slides)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "image": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "kicker": { "type": "string" },
+        "primaryButtonText": { "type": "string" },
+        "secondaryButtonText": { "type": "string" }
+      },
+      "required": ["id", "image", "title", "subtitle"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Customer inquiry for handcrafted products",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "productTitle": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "quantity": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "productId", "customerName", "customerPhone"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles and role assignments"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Craft categories created by store managers"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalog products stored in Firebase with R2 image CDN links"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Storefront branding settings in Firebase"
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Customer purchase inquiries stored in Firebase"
+    }
+  }
+}

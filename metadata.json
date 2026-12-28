@@ -1,0 +1,8 @@
+{
+  "name": "NE CRAFT.IN",
+  "description": "Rupohi Axom - Mobile-first modern home decor and interior design studio website featuring 3-column room concept showcases, artisanal craftsmanship, and an earthy olive palette.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
