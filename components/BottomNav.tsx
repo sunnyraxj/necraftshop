@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Home,
@@ -62,6 +62,7 @@ export interface UserInquiryItem {
 
 export default function BottomNav() {
   const pathname = usePathname();
+  const router = useRouter();
   const [profileOpen, setProfileOpen] = useState(false);
   const [quickActionOpen, setQuickActionOpen] = useState(false);
   
@@ -472,24 +473,17 @@ export default function BottomNav() {
                   <button
                     onClick={() => {
                       setQuickActionOpen(false);
-                      setCartOpen(true);
-                    }}
-                    className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-[#F2F6F0] text-neutral-800 hover:text-[#617b54] transition-colors text-left cursor-pointer"
-                  >
-                    <ShoppingCart className="w-4 h-4 text-[#617b54]" />
-                    <span>View Shopping Cart ({cartCount})</span>
-                  </button>
-
-                  <button
-                    onClick={() => {
-                      setQuickActionOpen(false);
-                      setProfileOpen(true);
-                      setActiveTab('help');
+                      const el = document.getElementById('contact-us');
+                      if (el) {
+                        el.scrollIntoView({ behavior: 'smooth' });
+                      } else {
+                        router.push('/#contact-us');
+                      }
                     }}
                     className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-[#F2F6F0] text-neutral-800 hover:text-[#617b54] transition-colors text-left cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4 text-[#617b54]" />
-                    <span>Artisan Support Desk</span>
+                    <span>Contact Us</span>
                   </button>
                 </motion.div>
               )}

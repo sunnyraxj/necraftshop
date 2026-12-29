@@ -26,7 +26,7 @@ export default function SidebarDrawer({
   onOpenFAQ,
 }: SidebarDrawerProps) {
   const { user, isAdmin } = useAuth();
-  const { settings } = useSiteSettings();
+  const { settings, loading: settingsLoading } = useSiteSettings();
   const { categories, products } = useProducts();
   const displayCategories = categories || [];
   const getCategoryCount = (catId: string) => products.filter((p) => p.categoryId === catId).length;
@@ -55,50 +55,30 @@ export default function SidebarDrawer({
             <div className="w-screen max-w-xs sm:max-w-sm bg-white shadow-2xl border-r border-neutral-100 flex flex-col justify-between">
               {/* Top Header - Matches Main Navbar Header Color (bg-white) & Synchronized Logo */}
               <div className="bg-white border-b border-neutral-100 shadow-[0_2px_10px_rgba(0,0,0,0.03)] px-4 sm:px-5 h-14 sm:h-16 flex items-center justify-between shrink-0">
-                <Link
-                  href="/"
-                  onClick={onClose}
-                  className="flex items-center gap-2 group focus:outline-none"
-                >
-                  {/* Custom Image Logo OR Stylized Logo Icon + NE CRAFT */}
-                  {settings.headerLogo ? (
-                    <div className="relative h-11 sm:h-13 max-h-[48px] flex items-center justify-center shrink-0 py-0 my-0">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={settings.headerLogo}
-                        alt={settings.headerLogoText || 'NE CRAFT'}
-                        className="h-11 sm:h-13 max-h-[48px] w-auto max-w-[200px] object-contain transition-transform duration-300 group-hover:scale-105 py-0 my-0"
-                      />
-                    </div>
-                  ) : (
-                    <div className="flex items-center gap-2">
-                      <div className="w-9 h-9 sm:w-10 sm:h-10 relative flex items-center justify-center shrink-0">
-                        <svg
-                          viewBox="0 0 36 36"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                          className="w-full h-full text-[#ac632e] transition-transform duration-300 group-hover:scale-105"
-                        >
-                          <path
-                            d="M6 28V15C6 10.0294 10.0294 6 15 6H21C25.9706 6 30 10.0294 30 15V28"
-                            stroke="#ac632e"
-                            strokeWidth="2.2"
-                            strokeLinecap="round"
-                          />
-                          <path d="M11 28V17" stroke="#ac632e" strokeWidth="2.2" strokeLinecap="round" />
-                          <path d="M15 28V13" stroke="#ac632e" strokeWidth="2.2" strokeLinecap="round" />
-                          <path d="M21 28V13" stroke="#ac632e" strokeWidth="2.2" strokeLinecap="round" />
-                          <path d="M25 28V17" stroke="#ac632e" strokeWidth="2.2" strokeLinecap="round" />
-                          <path d="M6 28H30" stroke="#ac632e" strokeWidth="2.2" strokeLinecap="round" />
-                        </svg>
+                {settingsLoading ? (
+                  <div className="h-11 sm:h-13 w-28" aria-hidden="true" />
+                ) : (
+                  <Link
+                    href="/"
+                    onClick={onClose}
+                    className="flex items-center gap-2 group focus:outline-none"
+                  >
+                    {settings.headerLogo ? (
+                      <div className="relative h-11 sm:h-13 max-h-[48px] flex items-center justify-center shrink-0 py-0 my-0">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={settings.headerLogo}
+                          alt={settings.headerLogoText || ''}
+                          className="h-11 sm:h-13 max-h-[48px] w-auto max-w-[200px] object-contain transition-transform duration-300 group-hover:scale-105 py-0 my-0"
+                        />
                       </div>
+                    ) : (
                       <span className="text-sm font-black uppercase tracking-[0.14em] text-[#ac632e]">
-                        {settings.headerLogoText || 'NE CRAFT'}
+                        {settings.headerLogoText}
                       </span>
-                    </div>
-                  )}
-
-                </Link>
+                    )}
+                  </Link>
+                )}
 
                 <button
                   onClick={onClose}

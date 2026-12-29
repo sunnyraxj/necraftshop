@@ -5,6 +5,7 @@ import { ProductsProvider } from '@/context/ProductsContext';
 import { CartProvider } from '@/context/CartContext';
 import { SiteSettingsProvider } from '@/context/SiteSettingsContext';
 import BottomNav from '@/components/BottomNav';
+import ScrollProgressBar from '@/components/ScrollProgressBar';
 
 export const viewport: Viewport = {
   themeColor: '#617B54',
@@ -75,6 +76,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased bg-[#ecebe4] text-neutral-900 selection:bg-[#ac632e]/20 selection:text-[#ac632e]" suppressHydrationWarning>
+        <ScrollProgressBar />
         <AuthProvider>
           <SiteSettingsProvider>
             <ProductsProvider>

@@ -44,7 +44,7 @@ export default function Navbar({
 
   const { cartCount, cartSubtotal, setCartOpen } = useCart();
   const { user, isAdmin } = useAuth();
-  const { settings } = useSiteSettings();
+  const { settings, loading } = useSiteSettings();
 
   return (
     <>
@@ -82,56 +82,39 @@ export default function Navbar({
             </nav>
           </div>
 
-          {/* CENTER PLACE: Logo Lockup (NE CRAFT) */}
+          {/* CENTER PLACE: Logo Lockup */}
           <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-auto h-full py-0 my-0">
-            <Link
-              href="/"
-              className="flex items-center justify-center gap-2 sm:gap-2.5 h-full py-0 my-0 group focus:outline-none"
-              aria-label={settings.headerLogoText || 'NE CRAFT'}
-            >
-              {/* Custom Image Logo OR Stylized Temple Emblem + NE CRAFT Title */}
-              {settings.headerLogo ? (
-                <div className="relative h-18 sm:h-24 max-h-[72px] sm:max-h-[96px] flex items-center justify-center shrink-0 py-0 my-0">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={settings.headerLogo}
-                    alt={settings.headerLogoText || 'NE CRAFT'}
-                    className="h-18 sm:h-24 max-h-[72px] sm:max-h-[96px] w-auto max-w-[320px] sm:max-w-[440px] object-contain transition-transform duration-300 group-hover:scale-[1.03] py-0 my-0"
-                  />
-                </div>
-              ) : (
-                <div className="flex items-center gap-2 sm:gap-2.5 py-0 my-0">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 relative flex items-center justify-center shrink-0 py-0 my-0">
-                    <svg
-                      viewBox="0 0 36 36"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="w-full h-full text-[#ac632e] transition-transform duration-300 group-hover:scale-105"
-                    >
-                      <path
-                        d="M6 28V15C6 10.0294 10.0294 6 15 6H21C25.9706 6 30 10.0294 30 15V28"
-                        stroke="#ac632e"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                      />
-                      <path d="M11 28V17" stroke="#ac632e" strokeWidth="2.2" strokeLinecap="round" />
-                      <path d="M15 28V13" stroke="#ac632e" strokeWidth="2.2" strokeLinecap="round" />
-                      <path d="M21 28V13" stroke="#ac632e" strokeWidth="2.2" strokeLinecap="round" />
-                      <path d="M25 28V17" stroke="#ac632e" strokeWidth="2.2" strokeLinecap="round" />
-                      <path d="M6 28H30" stroke="#ac632e" strokeWidth="2.2" strokeLinecap="round" />
-                    </svg>
+            {loading ? (
+              <div className="h-18 sm:h-24 w-32" aria-hidden="true" />
+            ) : (
+              <Link
+                href="/"
+                className="flex items-center justify-center gap-2 sm:gap-2.5 h-full py-0 my-0 group focus:outline-none"
+                aria-label={settings.headerLogoText || 'Brand Home'}
+              >
+                {settings.headerLogo ? (
+                  <div className="relative h-18 sm:h-24 max-h-[72px] sm:max-h-[96px] flex items-center justify-center shrink-0 py-0 my-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={settings.headerLogo}
+                      alt={settings.headerLogoText || ''}
+                      className="h-18 sm:h-24 max-h-[72px] sm:max-h-[96px] w-auto max-w-[320px] sm:max-w-[440px] object-contain transition-transform duration-300 group-hover:scale-[1.03] py-0 my-0"
+                    />
                   </div>
-                  <div className="flex flex-col text-left leading-none">
+                ) : (
+                  <div className="flex flex-col text-center leading-none">
                     <span className="text-base sm:text-xl font-black uppercase tracking-[0.14em] text-[#ac632e]">
-                      {settings.headerLogoText || 'NE CRAFT'}
+                      {settings.headerLogoText}
                     </span>
-                    <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.22em] text-neutral-500 mt-0.5">
-                      {settings.headerLogoSubtext || 'HANDICRAFTS'}
-                    </span>
+                    {settings.headerLogoSubtext && (
+                      <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.22em] text-neutral-500 mt-0.5">
+                        {settings.headerLogoSubtext}
+                      </span>
+                    )}
                   </div>
-                </div>
-              )}
-            </Link>
+                )}
+              </Link>
+            )}
           </div>
 
           {/* RIGHT SIDE: Cart Button & Actions */}

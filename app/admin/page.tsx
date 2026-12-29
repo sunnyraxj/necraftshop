@@ -41,9 +41,11 @@ import {
   ArrowUp,
   ArrowDown,
   Ruler,
+  MessageSquare,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { GoogleIcon } from '@/components/icons/GoogleIcon';
+import AdminInquiriesTab from '@/components/admin/AdminInquiriesTab';
 import { useProducts } from '@/context/ProductsContext';
 import { useSiteSettings, HeroSlide, ModernConcept } from '@/context/SiteSettingsContext';
 import {
@@ -76,6 +78,7 @@ export default function AdminPage() {
   const {
     settings,
     heroSlides,
+    loading: settingsLoading,
     updateHeaderLogo,
     updateHeaderBranding,
     uploadImage,
@@ -92,8 +95,9 @@ export default function AdminPage() {
     deleteModernConcept,
   } = useSiteSettings();
 
-  // Active Admin Tab: 'products' | 'categories' | 'branding' | 'hero' | 'concepts'
-  const [activeTab, setActiveTab] = useState<'products' | 'categories' | 'branding' | 'hero' | 'concepts'>('products');
+  // Active Admin Tab: 'products' | 'categories' | 'branding' | 'hero' | 'concepts' | 'inquiries'
+  const [activeTab, setActiveTab] = useState<'products' | 'categories' | 'branding' | 'hero' | 'concepts' | 'inquiries'>('products');
+  const [inquiriesPendingCount, setInquiriesPendingCount] = useState<number>(0);
 
   // Search & Filter
   const [searchQuery, setSearchQuery] = useState('');
@@ -1446,6 +1450,27 @@ export default function AdminPage() {
               </span>
             </button>
 
+            <button
+              onClick={() => setActiveTab('inquiries')}
+              className={`w-full py-2.5 px-3 rounded-xl flex items-center justify-between transition-all cursor-pointer text-left ${
+                activeTab === 'inquiries'
+                  ? 'bg-[#617b54] text-white shadow-xs font-extrabold'
+                  : 'text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900'
+              }`}
+            >
+              <div className="flex items-center gap-2.5">
+                <MessageSquare className="w-4 h-4 shrink-0" />
+                <span>Customer Messages</span>
+              </div>
+              {inquiriesPendingCount > 0 && (
+                <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                  activeTab === 'inquiries' ? 'bg-white/20 text-white' : 'bg-[#ac632e] text-white'
+                }`}>
+                  {inquiriesPendingCount}
+                </span>
+              )}
+            </button>
+
             <div className="pt-2 mt-1 border-t border-neutral-100">
               <Link
                 href="/collections"
@@ -1931,8 +1956,10 @@ export default function AdminPage() {
                 </div>
 
                 {/* Center Mockup Logo (Logo Only) */}
-                <div className="flex items-center justify-center">
-                  {settings.headerLogo ? (
+                <div className="flex items-center justify-center min-h-[32px]">
+                  {settingsLoading ? (
+                    <div className="h-8 w-28" aria-hidden="true" />
+                  ) : settings.headerLogo ? (
                     <div className="relative h-8 max-h-8 flex items-center justify-center">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -1941,18 +1968,7 @@ export default function AdminPage() {
                         className="h-8 w-auto max-w-[180px] object-contain"
                       />
                     </div>
-                  ) : (
-                    <div className="w-8 h-8 relative flex items-center justify-center text-[#ac632e]">
-                      <svg viewBox="0 0 36 36" fill="none" className="w-full h-full">
-                        <path d="M6 28V15C6 10.0294 10.0294 6 15 6H21C25.9706 6 30 10.0294 30 15V28" stroke="#ac632e" strokeWidth="2.2" strokeLinecap="round" />
-                        <path d="M11 28V17" stroke="#ac632e" strokeWidth="2.2" strokeLinecap="round" />
-                        <path d="M15 28V13" stroke="#ac632e" strokeWidth="2.2" strokeLinecap="round" />
-                        <path d="M21 28V13" stroke="#ac632e" strokeWidth="2.2" strokeLinecap="round" />
-                        <path d="M25 28V17" stroke="#ac632e" strokeWidth="2.2" strokeLinecap="round" />
-                        <path d="M6 28H30" stroke="#ac632e" strokeWidth="2.2" strokeLinecap="round" />
-                      </svg>
-                    </div>
-                  )}
+                  ) : null}
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -2473,6 +2489,14 @@ export default function AdminPage() {
               )}
             </div>
           </div>
+        )}
+
+        {/* TAB: CUSTOMER MESSAGES / CONTACT INQUIRIES */}
+        {activeTab === 'inquiries' && (
+          <AdminInquiriesTab
+            showToast={showToast}
+            onCountChange={(_total, pending) => setInquiriesPendingCount(pending)}
+          />
         )}
         </div>
       </div>
