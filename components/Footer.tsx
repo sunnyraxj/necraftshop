@@ -89,7 +89,7 @@ export default function Footer({
         {/* Contact Us Form Card */}
         <div
           id="contact-us"
-          className="bg-white rounded-2xl border border-[#eedec9] shadow-sm p-6 sm:p-8 text-left space-y-5"
+          className="bg-white rounded-2xl border-2 border-[#d5c0a0] shadow-sm p-6 sm:p-8 text-left space-y-5"
         >
           <h3 className="text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-[#495f3e] leading-tight">
             Contact Us
@@ -97,18 +97,15 @@ export default function Footer({
 
           <div>
               {sent ? (
-                <div className="p-6 rounded-xl bg-emerald-50 border border-emerald-200 text-center space-y-3">
+                <div className="p-6 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-center space-y-3">
                   <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
                   <h4 className="text-sm font-extrabold text-emerald-900">
                     Message Sent Successfully
                   </h4>
-                  <p className="text-xs text-emerald-800">
-                    We have received your message and will contact you shortly.
-                  </p>
                   <button
                     type="button"
                     onClick={() => setSent(false)}
-                    className="px-4 py-2 bg-[#617b54] hover:bg-[#4f6644] text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-colors cursor-pointer"
+                    className="px-4 py-2 bg-[#4d6343] hover:bg-[#3d5035] text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-colors cursor-pointer"
                   >
                     Send Another Message
                   </button>
@@ -117,7 +114,7 @@ export default function Footer({
                 <form onSubmit={handleSubmit} className="space-y-3.5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-[10px] font-bold uppercase text-neutral-600 mb-1">
+                      <label className="block text-[10px] font-extrabold uppercase text-neutral-700 mb-1">
                         Your Name *
                       </label>
                       <input
@@ -126,12 +123,12 @@ export default function Footer({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Enter your name"
-                        className="w-full px-3.5 py-2.5 text-xs bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#617b54]"
+                        className="w-full px-3.5 py-2.5 text-xs text-neutral-900 placeholder:text-neutral-400 bg-white border-2 border-neutral-300 rounded-xl focus:outline-none focus:border-[#4d6343] focus:ring-2 focus:ring-[#617b54]/20"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-bold uppercase text-neutral-600 mb-1">
+                      <label className="block text-[10px] font-extrabold uppercase text-neutral-700 mb-1">
                         Phone Number
                       </label>
                       <input
@@ -139,13 +136,13 @@ export default function Footer({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="Enter your phone number"
-                        className="w-full px-3.5 py-2.5 text-xs bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#617b54]"
+                        className="w-full px-3.5 py-2.5 text-xs text-neutral-900 placeholder:text-neutral-400 bg-white border-2 border-neutral-300 rounded-xl focus:outline-none focus:border-[#4d6343] focus:ring-2 focus:ring-[#617b54]/20"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold uppercase text-neutral-600 mb-1">
+                    <label className="block text-[10px] font-extrabold uppercase text-neutral-700 mb-1">
                       Email Address
                     </label>
                     <input
@@ -153,12 +150,12 @@ export default function Footer({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your email address"
-                      className="w-full px-3.5 py-2.5 text-xs bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#617b54]"
+                      className="w-full px-3.5 py-2.5 text-xs text-neutral-900 placeholder:text-neutral-400 bg-white border-2 border-neutral-300 rounded-xl focus:outline-none focus:border-[#4d6343] focus:ring-2 focus:ring-[#617b54]/20"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold uppercase text-neutral-600 mb-1">
+                    <label className="block text-[10px] font-extrabold uppercase text-neutral-700 mb-1">
                       Your Problem / Message *
                     </label>
                     <textarea
@@ -167,7 +164,7 @@ export default function Footer({
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Tell us how we can help you..."
-                      className="w-full px-3.5 py-2.5 text-xs bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#617b54] resize-y"
+                      className="w-full px-3.5 py-2.5 text-xs text-neutral-900 placeholder:text-neutral-400 bg-white border-2 border-neutral-300 rounded-xl focus:outline-none focus:border-[#4d6343] focus:ring-2 focus:ring-[#617b54]/20 resize-y"
                     />
                   </div>
 
@@ -179,7 +176,7 @@ export default function Footer({
                     <button
                       type="submit"
                       disabled={sending}
-                      className="px-5 py-2.5 bg-[#ac632e] hover:bg-[#925123] disabled:opacity-60 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-xs transition-all cursor-pointer inline-flex items-center gap-2"
+                      className="px-5 py-2.5 bg-[#9a5525] hover:bg-[#7d431c] border border-[#7d431c] disabled:opacity-60 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-sm transition-all cursor-pointer inline-flex items-center gap-2"
                     >
                       {sending ? (
                         <RefreshCw className="w-3.5 h-3.5 animate-spin" />

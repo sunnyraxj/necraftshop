@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, ChevronRight, Phone, Mail, HeartHandshake, Shield } from 'lucide-react';
+import { X, ChevronRight, Phone, Mail, Shield } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useSiteSettings } from '@/context/SiteSettingsContext';
 import { useProducts } from '@/context/ProductsContext';
@@ -110,7 +110,7 @@ export default function SidebarDrawer({
                           key={cat.id}
                           href={`/collections?category=${cat.id}`}
                           onClick={onClose}
-                          className="flex items-center justify-between p-2.5 rounded-2xl bg-neutral-50/70 hover:bg-[#FAF5EC] transition-all group border border-neutral-100/90 hover:border-[#eedec9] shadow-2xs"
+                          className="flex items-center justify-between p-2.5 rounded-2xl bg-neutral-50 hover:bg-[#FAF5EC] transition-all group border border-neutral-300 hover:border-[#ac632e] shadow-2xs"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             {/* Larger Category Image */}
@@ -186,17 +186,6 @@ export default function SidebarDrawer({
                     <span>Contact Artisan Studio</span>
                     <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
                   </button>
-                </div>
-
-                {/* Artisan Support Box */}
-                <div className="p-3.5 bg-[#FAF5EC] rounded-xl border border-[#eedec9] space-y-1.5 text-xs text-neutral-700">
-                  <div className="flex items-center gap-1.5 font-bold text-[#ac632e]">
-                    <HeartHandshake className="w-4 h-4" />
-                    <span>Direct Artisan Support</span>
-                  </div>
-                  <p className="text-[11px] text-neutral-600 leading-relaxed">
-                    Directly empowering 500+ rural Assamese weaver & coppersmith families in Sarthebari, Asharikandi, and Majuli.
-                  </p>
                 </div>
               </div>
 

@@ -574,16 +574,13 @@ export default function BottomNav() {
                       <h3 className="text-base font-extrabold tracking-wide text-white">
                         User Account & Profile
                       </h3>
-                      <p className="text-xs text-neutral-300 mt-0.5">
-                        Sign in to view your profile details & role
-                      </p>
                     </div>
                   </div>
                 )}
               </div>
 
               {/* TABS NAVIGATION BAR (4 TAB SUB-PAGES) */}
-              <div className="grid grid-cols-4 border-b border-neutral-100 bg-neutral-50/90 text-center text-[11px] font-bold text-neutral-600 select-none shrink-0">
+              <div className="grid grid-cols-4 border-b-2 border-neutral-300 bg-neutral-100 text-center text-[11px] font-bold text-neutral-700 select-none shrink-0">
                 <button
                   onClick={() => setActiveTab('info')}
                   className={`py-3 px-1 relative transition-colors cursor-pointer ${
@@ -656,16 +653,11 @@ export default function BottomNav() {
                 {activeTab === 'info' && (
                   <div className="space-y-4 text-left">
                     {!user ? (
-                      <div className="p-5 bg-[#FAF5EC] border border-[#eedec9] rounded-2xl space-y-4 text-center">
-                        <div className="w-12 h-12 rounded-full bg-[#617b54]/10 text-[#617b54] flex items-center justify-center mx-auto border border-[#D2E0CD]">
-                          <User className="w-6 h-6" />
+                      <div className="p-5 bg-[#FAF5EC] border-2 border-[#d5c0a0] rounded-2xl space-y-4 text-center">
+                        <div className="w-11 h-11 rounded-full bg-[#617b54]/15 text-[#4d6343] flex items-center justify-center mx-auto border-2 border-[#b7cab0]">
+                          <User className="w-5 h-5" />
                         </div>
-                        <div className="space-y-1">
-                          <h4 className="font-extrabold text-neutral-900 text-sm">Sign In or Sign Up</h4>
-                          <p className="text-xs text-neutral-600 max-w-sm mx-auto leading-relaxed">
-                            Sign in with your Google account to sync custom craft inquiries, access orders, or unlock the Admin Control Panel if your email has admin authority.
-                          </p>
-                        </div>
+                        <h4 className="font-extrabold text-neutral-900 text-sm">Sign In or Sign Up</h4>
 
                         {/* Error Alert Banner */}
                         {authErrorMsg && (
@@ -723,7 +715,7 @@ export default function BottomNav() {
                         <button
                           disabled={isSigningInGoogle}
                           onClick={() => handleGoogleSignIn(false)}
-                          className="w-full py-3 px-4 bg-white hover:bg-neutral-50 active:scale-[0.99] text-neutral-800 font-extrabold text-xs rounded-xl border border-neutral-300 shadow-sm transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
+                          className="w-full py-3 px-4 bg-white hover:bg-neutral-50 active:scale-[0.99] text-neutral-900 font-extrabold text-xs rounded-xl border-2 border-neutral-400 hover:border-[#4d6343] shadow-sm transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
                         >
                           {isSigningInGoogle ? (
                             <>
@@ -739,9 +731,9 @@ export default function BottomNav() {
                         </button>
 
                         {/* Divider */}
-                        <div className="relative flex items-center justify-center pt-1 pb-1">
-                          <div className="border-t border-neutral-200/80 w-full" />
-                          <span className="bg-[#FAF5EC] px-2 text-[10px] text-neutral-400 font-bold uppercase tracking-wider absolute">
+                        <div className="relative flex items-center justify-center py-1">
+                          <div className="border-t border-neutral-300 w-full" />
+                          <span className="bg-[#FAF5EC] px-2.5 text-[10px] text-neutral-600 font-bold uppercase tracking-wider absolute">
                             Or Email & Password
                           </span>
                         </div>
@@ -751,20 +743,20 @@ export default function BottomNav() {
                           <button
                             type="button"
                             onClick={() => setShowEmailAuth(true)}
-                            className="w-full py-2.5 px-3 bg-white/70 hover:bg-white text-neutral-700 font-bold text-xs rounded-xl border border-neutral-200 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                            className="w-full py-2.5 px-3 bg-white hover:bg-neutral-50 text-neutral-900 font-bold text-xs rounded-xl border-2 border-neutral-300 hover:border-[#4d6343] transition-colors flex items-center justify-center gap-2 cursor-pointer"
                           >
-                            <Mail className="w-3.5 h-3.5 text-[#617b54]" />
+                            <Mail className="w-3.5 h-3.5 text-[#4d6343]" />
                             <span>Continue with Email & Password</span>
                           </button>
                         ) : (
-                          <form onSubmit={handleEmailAuthSubmit} className="bg-white p-3.5 rounded-xl border border-neutral-200 space-y-2.5 text-left animate-in fade-in duration-200">
+                          <form onSubmit={handleEmailAuthSubmit} className="bg-white p-4 rounded-xl border-2 border-neutral-300 shadow-sm space-y-3 text-left animate-in fade-in duration-200">
                             {/* Toggle Sign In / Sign Up tabs */}
-                            <div className="grid grid-cols-2 bg-neutral-100 p-0.5 rounded-lg text-center text-[10px] font-bold">
+                            <div className="grid grid-cols-2 bg-neutral-200/80 border border-neutral-300 p-1 rounded-lg text-center text-[11px] font-bold gap-1">
                               <button
                                 type="button"
                                 onClick={() => setEmailAuthMode('login')}
-                                className={`py-1 rounded-md transition-all ${
-                                  emailAuthMode === 'login' ? 'bg-white text-neutral-900 shadow-xs' : 'text-neutral-500'
+                                className={`py-1.5 rounded-md transition-all cursor-pointer ${
+                                  emailAuthMode === 'login' ? 'bg-white text-neutral-900 border border-neutral-400 shadow-xs' : 'text-neutral-600 hover:text-neutral-900'
                                 }`}
                               >
                                 Sign In
@@ -772,8 +764,8 @@ export default function BottomNav() {
                               <button
                                 type="button"
                                 onClick={() => setEmailAuthMode('signup')}
-                                className={`py-1 rounded-md transition-all ${
-                                  emailAuthMode === 'signup' ? 'bg-white text-neutral-900 shadow-xs' : 'text-neutral-500'
+                                className={`py-1.5 rounded-md transition-all cursor-pointer ${
+                                  emailAuthMode === 'signup' ? 'bg-white text-neutral-900 border border-neutral-400 shadow-xs' : 'text-neutral-600 hover:text-neutral-900'
                                 }`}
                               >
                                 Create Account
@@ -782,7 +774,7 @@ export default function BottomNav() {
 
                             {emailAuthMode === 'signup' && (
                               <div>
-                                <label className="block text-[10px] font-bold uppercase text-neutral-600 mb-1">
+                                <label className="block text-[10px] font-extrabold uppercase text-neutral-700 mb-1">
                                   Full Name
                                 </label>
                                 <input
@@ -791,13 +783,13 @@ export default function BottomNav() {
                                   value={authNameInput}
                                   onChange={(e) => setAuthNameInput(e.target.value)}
                                   placeholder="Your Name"
-                                  className="w-full px-2.5 py-1.5 text-xs bg-neutral-50 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#617b54]"
+                                  className="w-full px-3 py-2 text-xs text-neutral-900 placeholder:text-neutral-400 bg-white border-2 border-neutral-300 rounded-lg focus:outline-none focus:border-[#4d6343] focus:ring-2 focus:ring-[#617b54]/20"
                                 />
                               </div>
                             )}
 
                             <div>
-                              <label className="block text-[10px] font-bold uppercase text-neutral-600 mb-1">
+                              <label className="block text-[10px] font-extrabold uppercase text-neutral-700 mb-1">
                                 Email Address
                               </label>
                               <input
@@ -806,12 +798,12 @@ export default function BottomNav() {
                                 value={authEmailInput}
                                 onChange={(e) => setAuthEmailInput(e.target.value)}
                                 placeholder="name@example.com"
-                                className="w-full px-2.5 py-1.5 text-xs bg-neutral-50 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#617b54]"
+                                className="w-full px-3 py-2 text-xs text-neutral-900 placeholder:text-neutral-400 bg-white border-2 border-neutral-300 rounded-lg focus:outline-none focus:border-[#4d6343] focus:ring-2 focus:ring-[#617b54]/20"
                               />
                             </div>
 
                             <div>
-                              <label className="block text-[10px] font-bold uppercase text-neutral-600 mb-1">
+                              <label className="block text-[10px] font-extrabold uppercase text-neutral-700 mb-1">
                                 Password
                               </label>
                               <input
@@ -821,14 +813,14 @@ export default function BottomNav() {
                                 value={authPasswordInput}
                                 onChange={(e) => setAuthPasswordInput(e.target.value)}
                                 placeholder="••••••••"
-                                className="w-full px-2.5 py-1.5 text-xs bg-neutral-50 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#617b54]"
+                                className="w-full px-3 py-2 text-xs text-neutral-900 placeholder:text-neutral-400 bg-white border-2 border-neutral-300 rounded-lg focus:outline-none focus:border-[#4d6343] focus:ring-2 focus:ring-[#617b54]/20"
                               />
                             </div>
 
                             <button
                               type="submit"
                               disabled={isSubmittingEmail}
-                              className="w-full py-2 bg-[#617b54] hover:bg-[#4d6343] text-white font-extrabold text-xs uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5 disabled:opacity-60 cursor-pointer"
+                              className="w-full py-2.5 bg-[#4d6343] hover:bg-[#3d5035] border border-[#3d5035] text-white font-extrabold text-xs uppercase tracking-wider rounded-lg shadow-sm transition-colors flex items-center justify-center gap-1.5 disabled:opacity-60 cursor-pointer"
                             >
                               {isSubmittingEmail && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
                               <span>{emailAuthMode === 'signup' ? 'Create Account' : 'Sign In'}</span>
@@ -909,21 +901,6 @@ export default function BottomNav() {
                               {user.uid}
                             </p>
                           </div>
-
-                          {/* Role Field */}
-                          <div className="flex items-center justify-between pt-1 border-t border-neutral-200/60">
-                            <div>
-                              <span className="text-[10px] font-bold text-neutral-500 block">Member Role:</span>
-                              <span className="text-xs font-black text-neutral-900 uppercase tracking-wide">
-                                {isAdmin ? 'Store Administrator' : 'Customer Patron'}
-                              </span>
-                            </div>
-                            <span className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase ${
-                              isAdmin ? 'bg-amber-100 text-amber-800 border border-amber-300' : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                            }`}>
-                              {isAdmin ? 'Admin' : 'Active Patron'}
-                            </span>
-                          </div>
                         </div>
 
                         {/* Direct Admin Link if User is Admin */}
@@ -969,16 +946,13 @@ export default function BottomNav() {
                     </div>
 
                     {cartItems.length === 0 ? (
-                      <div className="p-8 text-center bg-neutral-50 rounded-xl border border-neutral-200 space-y-2">
-                        <ShoppingCart className="w-8 h-8 text-neutral-400 mx-auto" />
-                        <h4 className="font-bold text-neutral-800 text-xs">Your Cart is Empty</h4>
-                        <p className="text-[11px] text-neutral-500">
-                          Explore our collection of GI-tagged handlooms, bell metal, and bamboo crafts!
-                        </p>
+                      <div className="p-8 text-center bg-neutral-50 rounded-xl border-2 border-neutral-300 space-y-3">
+                        <ShoppingCart className="w-8 h-8 text-neutral-500 mx-auto" />
+                        <h4 className="font-bold text-neutral-900 text-xs">Your Cart is Empty</h4>
                         <Link
                           href="/collections"
                           onClick={() => setProfileOpen(false)}
-                          className="inline-block px-4 py-2 bg-[#617b54] text-white text-xs font-bold rounded-lg transition-colors mt-1"
+                          className="inline-block px-4 py-2 bg-[#4d6343] hover:bg-[#3d5035] text-white text-xs font-bold rounded-lg transition-colors mt-1"
                         >
                           Browse Collections
                         </Link>
@@ -1067,26 +1041,20 @@ export default function BottomNav() {
                 {/* 3. RECENT INQUIRIES HISTORY TAB PAGE */}
                 {activeTab === 'inquiries' && (
                   <div className="space-y-3 text-left">
-                    <div className="flex items-center justify-between pb-1 border-b border-neutral-200">
+                    <div className="flex items-center justify-between pb-1.5 border-b-2 border-neutral-300">
                       <span className="font-extrabold text-neutral-900 text-xs">
-                        Custom Handloom & Craft Inquiries ({userInquiries.length})
-                      </span>
-                      <span className="text-[10px] text-neutral-400 font-medium">
-                        Real-time status updates
+                        Inquiries ({userInquiries.length})
                       </span>
                     </div>
 
                     {!user ? (
-                      <div className="p-6 text-center bg-neutral-50 rounded-xl border border-neutral-200 space-y-3">
-                        <Package className="w-8 h-8 text-neutral-400 mx-auto" />
-                        <h4 className="font-bold text-neutral-800 text-xs">Sign In to View Inquiries</h4>
-                        <p className="text-[11px] text-neutral-500 max-w-xs mx-auto">
-                          Please sign in to track your handloom and craft order inquiries in real-time.
-                        </p>
+                      <div className="p-6 text-center bg-neutral-50 rounded-xl border-2 border-neutral-300 space-y-3">
+                        <Package className="w-8 h-8 text-neutral-500 mx-auto" />
+                        <h4 className="font-bold text-neutral-900 text-xs">Sign In to View Inquiries</h4>
                         <button
                           disabled={isSigningInGoogle}
                           onClick={() => handleGoogleSignIn(false)}
-                          className="px-4 py-2.5 bg-white hover:bg-neutral-50 text-neutral-800 font-bold text-xs rounded-xl border border-neutral-300 transition-all shadow-xs flex items-center justify-center gap-2 mx-auto cursor-pointer disabled:opacity-60"
+                          className="px-4 py-2.5 bg-white hover:bg-neutral-50 text-neutral-900 font-bold text-xs rounded-xl border-2 border-neutral-400 hover:border-[#4d6343] transition-all shadow-xs flex items-center justify-center gap-2 mx-auto cursor-pointer disabled:opacity-60"
                         >
                           {isSigningInGoogle ? (
                             <>
@@ -1102,23 +1070,20 @@ export default function BottomNav() {
                         </button>
                       </div>
                     ) : loadingInquiries ? (
-                      <div className="p-6 text-center text-neutral-500 text-xs font-semibold">
-                        Loading your inquiry history...
+                      <div className="p-6 text-center text-neutral-600 text-xs font-semibold">
+                        Loading inquiries...
                       </div>
                     ) : userInquiries.length === 0 ? (
-                      <div className="p-6 text-center bg-neutral-50 rounded-xl border border-neutral-200 space-y-2">
-                        <Package className="w-8 h-8 text-neutral-400 mx-auto" />
-                        <h4 className="font-bold text-neutral-800 text-xs">No Inquiries Found</h4>
-                        <p className="text-[11px] text-neutral-500">
-                          You haven&apos;t submitted any custom inquiries yet.
-                        </p>
+                      <div className="p-6 text-center bg-neutral-50 rounded-xl border-2 border-neutral-300 space-y-2">
+                        <Package className="w-8 h-8 text-neutral-500 mx-auto" />
+                        <h4 className="font-bold text-neutral-900 text-xs">No Inquiries Found</h4>
                       </div>
                     ) : (
                       <div className="space-y-2.5 max-h-[360px] overflow-y-auto pr-1">
                         {userInquiries.map((inq) => (
                           <div
                             key={inq.id}
-                            className="p-3 bg-neutral-50 border border-neutral-200 rounded-xl space-y-2 shadow-2xs hover:border-[#617b54]/40 transition-colors"
+                            className="p-3 bg-white border-2 border-neutral-300 rounded-xl space-y-2 shadow-2xs hover:border-[#4d6343] transition-colors"
                           >
                             <div className="flex items-center justify-between">
                               <span className="font-mono text-[11px] font-extrabold text-neutral-900">
@@ -1179,53 +1144,33 @@ export default function BottomNav() {
 
                 {/* 4. HELP & CONTACT TAB PAGE (WITH EXTRA FULL-VIEW BUTTONS) */}
                 {activeTab === 'help' && (
-                  <div className="space-y-3.5 text-left">
-                    <div className="p-3.5 bg-[#FAF5EC] border border-[#eedec9] rounded-xl space-y-2">
-                      <h4 className="font-extrabold text-neutral-900 text-xs flex items-center gap-1.5">
-                        <Phone className="w-4 h-4 text-[#ac632e]" />
-                        <span>Assam Handicraft Support Desk</span>
-                      </h4>
-                      <p className="text-[11px] text-neutral-600 leading-relaxed">
-                        Need assistance with custom handloom weaving dimensions or bulk gifting hampers? Connect directly with our Guwahati artisan coordinators.
-                      </p>
-                    </div>
-
+                  <div className="space-y-3 text-left">
                     {/* EXTRA PAGE BUTTON 1: HELP & FAQ */}
                     <button
                       onClick={() => setExtraHelpPageOpen(true)}
-                      className="w-full flex items-center justify-between p-3.5 rounded-xl bg-white hover:bg-[#F2F6F0] border border-neutral-200/90 shadow-2xs transition-all font-bold text-neutral-900 group cursor-pointer"
+                      className="w-full flex items-center justify-between p-3.5 rounded-xl bg-white hover:bg-[#F2F6F0] border-2 border-neutral-300 hover:border-[#4d6343] shadow-2xs transition-all font-bold text-neutral-900 group cursor-pointer"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-[#617b54]/10 text-[#617b54] flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-[#617b54]/15 text-[#4d6343] flex items-center justify-center shrink-0">
                           <HelpCircle className="w-4 h-4" />
                         </div>
-                        <div className="flex flex-col text-left">
-                          <span className="text-xs font-extrabold">Open Help Center & FAQ Extra Page</span>
-                          <span className="text-[10px] text-neutral-500 font-normal">
-                            Product specifications, shipping, care guides & return policies
-                          </span>
-                        </div>
+                        <span className="text-xs font-extrabold">Help Center & FAQ</span>
                       </div>
-                      <ChevronRight className="w-4 h-4 text-neutral-400 group-hover:translate-x-0.5 transition-transform" />
+                      <ChevronRight className="w-4 h-4 text-neutral-600 group-hover:translate-x-0.5 transition-transform" />
                     </button>
 
-                    {/* EXTRA PAGE BUTTON 2: CONTACT ARTISAN STUDIO */}
+                    {/* EXTRA PAGE BUTTON 2: CONTACT US */}
                     <button
                       onClick={() => setExtraContactPageOpen(true)}
-                      className="w-full flex items-center justify-between p-3.5 rounded-xl bg-white hover:bg-[#F2F6F0] border border-neutral-200/90 shadow-2xs transition-all font-bold text-neutral-900 group cursor-pointer"
+                      className="w-full flex items-center justify-between p-3.5 rounded-xl bg-white hover:bg-[#F2F6F0] border-2 border-neutral-300 hover:border-[#ac632e] shadow-2xs transition-all font-bold text-neutral-900 group cursor-pointer"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-[#ac632e]/10 text-[#ac632e] flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-[#ac632e]/15 text-[#ac632e] flex items-center justify-center shrink-0">
                           <Mail className="w-4 h-4" />
                         </div>
-                        <div className="flex flex-col text-left">
-                          <span className="text-xs font-extrabold">Open Contact Artisan Studio Extra Page</span>
-                          <span className="text-[10px] text-neutral-500 font-normal">
-                            Direct phone, WhatsApp, email & message form
-                          </span>
-                        </div>
+                        <span className="text-xs font-extrabold">Contact Us</span>
                       </div>
-                      <ChevronRight className="w-4 h-4 text-neutral-400 group-hover:translate-x-0.5 transition-transform" />
+                      <ChevronRight className="w-4 h-4 text-neutral-600 group-hover:translate-x-0.5 transition-transform" />
                     </button>
 
                     {/* Quick WhatsApp Contact Link */}
@@ -1233,7 +1178,7 @@ export default function BottomNav() {
                       href={`https://wa.me/918638098776?text=${encodeURIComponent('Hello NE CRAFT ❤️ I have a general inquiry about your artisan handicrafts.')}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs transition-colors shadow-sm"
+                      className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] border border-[#1da851] text-white font-bold text-xs transition-colors shadow-sm"
                     >
                       <WhatsAppIcon variant="monochrome" className="w-4 h-4 text-white" />
                       <span>Chat on WhatsApp (+91 86380 98776)</span>
@@ -1243,13 +1188,13 @@ export default function BottomNav() {
               </div>
 
               {/* Bottom Action Footer */}
-              <div className="p-4 border-t border-neutral-100 bg-neutral-50/70 flex items-center justify-between gap-3 shrink-0">
+              <div className="p-4 border-t-2 border-neutral-300 bg-neutral-100 flex items-center justify-between gap-3 shrink-0">
                 {user ? (
                   <button
                     onClick={async () => {
                       await logout();
                     }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-2 border-red-300 text-red-700 bg-white hover:bg-red-50 text-xs font-bold transition-colors cursor-pointer"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span>Sign Out</span>
@@ -1258,7 +1203,7 @@ export default function BottomNav() {
                   <button
                     disabled={isSigningInGoogle}
                     onClick={() => handleGoogleSignIn(false)}
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-800 text-xs font-bold transition-colors cursor-pointer shadow-2xs disabled:opacity-60"
+                    className="flex items-center gap-2 px-3.5 py-2 rounded-lg border-2 border-neutral-400 bg-white hover:border-[#4d6343] hover:bg-neutral-50 text-neutral-900 text-xs font-bold transition-colors cursor-pointer shadow-xs disabled:opacity-60"
                   >
                     {isSigningInGoogle ? (
                       <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#617b54]" />
@@ -1270,7 +1215,7 @@ export default function BottomNav() {
                 )}
                 <button
                   onClick={() => setProfileOpen(false)}
-                  className="px-4 py-2 bg-neutral-900 hover:bg-neutral-800 text-white font-bold rounded-xl text-xs transition-colors cursor-pointer"
+                  className="px-4 py-2 bg-neutral-900 hover:bg-black text-white font-bold rounded-xl text-xs transition-colors cursor-pointer border border-neutral-900"
                 >
                   Close Profile
                 </button>
